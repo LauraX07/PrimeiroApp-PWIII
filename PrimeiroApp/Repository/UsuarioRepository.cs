@@ -26,7 +26,7 @@ namespace PrimeiroApp.Repository
                 cmd.Parameters.Add("@nomeUsu", MySqlDbType.VarChar).Value = usuario.nomeUsu;
                 cmd.Parameters.Add("@Cargo", MySqlDbType.VarChar).Value = usuario.Cargo;
                 cmd.Parameters.Add("@DataNasc", MySqlDbType.Date).Value = usuario.DataNasc;
-                cmd.Parameters.Add("@IdUsu", MySqlDbType.Date).Value = usuario.IdUsu;
+                cmd.Parameters.Add("@IdUsu", MySqlDbType.VarChar).Value = usuario.IdUsu;
 
                 cmd.ExecuteNonQuery();
                 conexao.Close();
@@ -53,7 +53,14 @@ namespace PrimeiroApp.Repository
 
         public void Excluir(int Id)
         {
-            throw new NotImplementedException();
+            using (var conexao = new MySqlConnection(_conexaoMySQL))
+            {
+                conexao.Open();
+                MySqlCommand cmd = new MySqlCommand("delete from usuario where IdUsu=@IdUsu", conexao);
+                cmd.Parameters.AddWithValue("@IdUsu", Id);
+                int i = cmd.ExecuteNonQuery();
+                conexao.Close();
+            }
         }
 
         public IEnumerable<Usuario> ObterTodosUsuarios()
@@ -90,7 +97,8 @@ namespace PrimeiroApp.Repository
             using (var conexao = new MySqlConnection(_conexaoMySQL))
             {
                 conexao.Open();
-                MySqlCommand cmd = new MySqlCommand("select * from usuario", conexao);
+                MySqlCommand cmd = new MySqlCommand("select * from usuario where IdUsu=@IdUsu", conexao);
+                cmd.Parameters.AddWithValue("@IdUsu", Id);
 
                 MySqlDataAdapter da = new MySqlDataAdapter(cmd);
                 MySqlDataReader dr;

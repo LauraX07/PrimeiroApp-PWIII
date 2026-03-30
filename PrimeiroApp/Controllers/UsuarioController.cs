@@ -46,5 +46,17 @@ namespace PrimeiroApp.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        public IActionResult ExcluirUsuario(int id)
+        {
+            _usuarioRepository.Excluir(id);
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpGet]
+        public IActionResult DetalhesUsuario(int Id)
+        {
+            return View(_usuarioRepository.ObterUsuario(Id));
+        }
     }
 }
